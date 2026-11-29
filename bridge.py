@@ -88,7 +88,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
             nonce += 1
 
     if chain == 'destination':
-        events = dest_contract.events.Unwrap.get_logs(from_block=latest_block_dest-30,to_block=latest_block_dest)
+        events = dest_contract.events.Unwrap.get_logs(from_block=latest_block_dest-5,to_block=latest_block_dest)
         nonce = src_w3.eth.get_transaction_count(pk)
         for e in events:
             recipient = e.args['recipient']
