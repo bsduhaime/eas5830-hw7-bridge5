@@ -65,7 +65,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
     latest_block_dest = dest_w3.eth.get_block_number()
 
     if chain == 'source':
-        events = src_contract.events.Deposit.get_logs(from_block=latest_block-30,to_block=latest_block)
+        events = src_contract.events.Deposit.get_logs(from_block=latest_block_src-30,to_block=latest_block_src)
         for e in events:
             recipient = e.args['recipient']
             token = e.args['token']
@@ -82,7 +82,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
             tx_hash = dest_w3.eth.send_raw_transaction(signed_tx.raw_transaction)
 
     if chain == 'destination':
-        events = dest_contract.events.Unwrap.get_logs(from_block=latest_block-30,to_block=latest_block)
+        events = dest_contract.events.Unwrap.get_logs(from_block=latest_block_dest-30,to_block=latest_block_dest)
         for e in events:
             recipient = e.args['recipient']
             token = e.args['token']
