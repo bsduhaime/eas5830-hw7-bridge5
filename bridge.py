@@ -64,6 +64,9 @@ def scan_blocks(chain, contract_info="contract_info.json"):
     latest_block_src = src_w3.eth.get_block_number()
     latest_block_dest = dest_w3.eth.get_block_number()
 
+    src_chain_id = src_w3.eth.chain_id
+    dest_chain_id = dest_w3.eth.chain_id
+
     if chain == 'source':
         events = src_contract.events.Deposit.get_logs(from_block=latest_block_src-30,to_block=latest_block_src)
         nonce =  dest_w3.eth.get_transaction_count(pk)
@@ -75,7 +78,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
                 token, recipient, amount
             ).build_transaction({
                 'from': pk,
-                'chainId': dest_w3.eth.chain_id,
+                'chainId': dest_chain_id,
                 'nonce': nonce
             })
             estimated_gas = dest_w3.eth.estimate_gas(tx)
@@ -95,7 +98,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
                 token, recipient, amount
             ).build_transaction({
                 'from': pk,
-                'chainId': src_w3.eth.chain_id,
+                'chainId': src_chain_id,
                 'nonce': nonce
             })
             estimated_gas = src_w3.eth.estimate_gas(tx)
