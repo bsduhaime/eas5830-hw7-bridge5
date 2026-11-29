@@ -48,12 +48,12 @@ def scan_blocks(chain, contract_info="contract_info.json"):
     if chain not in ['source','destination']:
         print( f"Invalid chain: {chain}" )
         return 0
-    
-    pk = w3.to_checksum_address("0x429a256aeA60De9bCA25F36d44e683c1a9150dE9")
-    sk = "0x4ae2822481df2d397c809946dc1f4dcf1389aafb8a7cfaea16e754e0441e88f1"
 
     src_w3 = connect_to("source")
     dest_w3 = connect_to("destination")
+
+    pk = src_w3.to_checksum_address("0x429a256aeA60De9bCA25F36d44e683c1a9150dE9")
+    sk = "0x4ae2822481df2d397c809946dc1f4dcf1389aafb8a7cfaea16e754e0441e88f1"
 
     src_contract_info = get_contract_info("source", contract_info)
     src_contract = w3.eth.contract(address=contract_info["address"], abi=contract_info["abi"])
