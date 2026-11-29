@@ -66,6 +66,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
 
     if chain == 'source':
         events = src_contract.events.Deposit.get_logs(from_block=latest_block_src-30,to_block=latest_block_src)
+        nonce =  dest_w3.eth.get_transaction_count(pk)
         for e in events:
             recipient = e.args['recipient']
             token = e.args['token']
@@ -73,17 +74,19 @@ def scan_blocks(chain, contract_info="contract_info.json"):
             tx = dest_contract.functions.wrap(
                 token, recipient, amount
             ).build_transaction({
+                'from': pk,
                 'chainId': dest_w3.eth.chain_id,
-                'gas': 20000,
-                'nonce': dest_w3.eth.get_transaction_count(pk)
+                'nonce': nonce
             })
             estimated_gas = dest_w3.eth.estimate_gas(tx)
             tx["gas"] = int(estimated_gas * 1.2)
             signed_tx = dest_w3.eth.account.sign_transaction(tx, private_key=sk)
             tx_hash = dest_w3.eth.send_raw_transaction(signed_tx.raw_transaction)
+            nonce += 1
 
     if chain == 'destination':
         events = dest_contract.events.Unwrap.get_logs(from_block=latest_block_dest-30,to_block=latest_block_dest)
+        nonce = src_w3.eth.get_transaction_count(pk)
         for e in events:
             recipient = e.args['recipient']
             token = e.args['token']
@@ -91,11 +94,12 @@ def scan_blocks(chain, contract_info="contract_info.json"):
             tx = src_contract.functions.withdraw(
                 token, recipient, amount
             ).build_transaction({
+                'from': pk,
                 'chainId': src_w3.eth.chain_id,
-                'gas': 20000,
-                'nonce': src_w3.eth.get_transaction_count(pk)
+                'nonce': nonce
             })
             estimated_gas = src_w3.eth.estimate_gas(tx)
             tx["gas"] = int(estimated_gas * 1.2)
             signed_tx = src_w3.eth.account.sign_transaction(tx, private_key=sk)
             tx_hash = src_w3.eth.send_raw_transaction(signed_tx.raw_transaction)
+            nonce += 1
