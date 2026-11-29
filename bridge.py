@@ -88,7 +88,9 @@ def scan_blocks(chain, contract_info="contract_info.json"):
             nonce += 1
 
     if chain == 'destination':
+        print("polling events")
         events = dest_contract.events.Unwrap.get_logs(from_block=latest_block_dest-5,to_block=latest_block_dest)
+        print("calculating nonce")
         nonce = src_w3.eth.get_transaction_count(pk)
         for e in events:
             recipient = e.args['recipient']
@@ -101,8 +103,11 @@ def scan_blocks(chain, contract_info="contract_info.json"):
                 'chainId': src_chain_id,
                 'nonce': nonce
             })
+            print("estimating gas")
             estimated_gas = src_w3.eth.estimate_gas(tx)
             tx["gas"] = int(estimated_gas * 1.2)
+            print("signing transaction ")
             signed_tx = src_w3.eth.account.sign_transaction(tx, private_key=sk)
+            print("submitting transaction")
             tx_hash = src_w3.eth.send_raw_transaction(signed_tx.raw_transaction)
             nonce += 1
