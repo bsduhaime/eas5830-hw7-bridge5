@@ -89,6 +89,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
             time.sleep(0.2)
 
     if chain == 'destination':
+        time.sleep(1.5)
         print("polling events")
         events = dest_contract.events.Unwrap.get_logs(from_block=latest_block_dest-5,to_block=latest_block_dest)
         print("calculating nonce")
