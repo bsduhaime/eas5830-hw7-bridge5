@@ -77,7 +77,8 @@ def scan_blocks(chain, contract_info="contract_info.json"):
                 'gas': 20000,
                 'nonce': dest_w3.eth.get_transaction_count(pk)
             })
-
+            estimated_gas = dest_w3.eth.estimate_gas(tx)
+            tx["gas"] = int(estimated_gas * 1.2)
             signed_tx = dest_w3.eth.account.sign_transaction(tx, private_key=sk)
             tx_hash = dest_w3.eth.send_raw_transaction(signed_tx.raw_transaction)
 
@@ -94,6 +95,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
                 'gas': 20000,
                 'nonce': src_w3.eth.get_transaction_count(pk)
             })
-
+            estimated_gas = src_w3.eth.estimate_gas(tx)
+            tx["gas"] = int(estimated_gas * 1.2)
             signed_tx = src_w3.eth.account.sign_transaction(tx, private_key=sk)
             tx_hash = src_w3.eth.send_raw_transaction(signed_tx.raw_transaction)
