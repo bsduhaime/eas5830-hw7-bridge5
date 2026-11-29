@@ -4,7 +4,7 @@ from web3.middleware import ExtraDataToPOAMiddleware #Necessary for POA chains
 from datetime import datetime
 import json
 import pandas as pd
-
+import time
 
 def connect_to(chain):
     if chain == 'source':  # The source contract chain is avax
@@ -86,6 +86,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
             signed_tx = dest_w3.eth.account.sign_transaction(tx, private_key=sk)
             tx_hash = dest_w3.eth.send_raw_transaction(signed_tx.raw_transaction)
             nonce += 1
+            time.sleep(0.2)
 
     if chain == 'destination':
         print("polling events")
@@ -111,3 +112,4 @@ def scan_blocks(chain, contract_info="contract_info.json"):
             print("submitting transaction")
             tx_hash = src_w3.eth.send_raw_transaction(signed_tx.raw_transaction)
             nonce += 1
+            time.sleep(0.2)
