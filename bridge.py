@@ -56,10 +56,10 @@ def scan_blocks(chain, contract_info="contract_info.json"):
     sk = "0x4ae2822481df2d397c809946dc1f4dcf1389aafb8a7cfaea16e754e0441e88f1"
 
     src_contract_info = get_contract_info("source", contract_info)
-    src_contract = w3.eth.contract(address=contract_info["address"], abi=contract_info["abi"])
+    src_contract = src_w3.eth.contract(address=contract_info["address"], abi=contract_info["abi"])
 
     dest_contract_info = get_contract_info("destination", contract_info)
-    dest_contract = w3.eth.contract(address=contract_info["address"], abi=contract_info["abi"])
+    dest_contract = dest_w3.eth.contract(address=contract_info["address"], abi=contract_info["abi"])
 
     latest_block_src = src_w3.eth.get_block_number()
     latest_block_dest = dest_w3.eth.get_block_number()
