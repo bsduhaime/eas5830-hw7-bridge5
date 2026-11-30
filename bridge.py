@@ -94,7 +94,7 @@ def scan_blocks(chain, contract_info="contract_info.json"):
         events = []
         curr_block = latest_block_dest-30
         for b in range(latest_block_dest-30, latest_block_dest+1):
-            block = dest_w3.eth.get_block(b, full_transaction=True)
+            block = dest_w3.eth.get_block(b, full_transactions=True)
             for tx in block.transactions:
                 receipt = dest_w3.eth.get_transaction_receipt(tx["hash"])
                 e = dest_contract.events.Unwrap().process_receipt(receipt)
