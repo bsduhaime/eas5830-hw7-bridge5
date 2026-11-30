@@ -103,8 +103,8 @@ def scan_blocks(chain, contract_info="contract_info.json"):
         #print("calculating nonce")
         nonce = src_w3.eth.get_transaction_count(pk)
         for e in events:
-            recipient = e.args['recipient']
-            token = e.args['token']
+            recipient = e.args['to']
+            token = e.args['underlying_token']
             amount = e.args['amount']
             tx = src_contract.functions.withdraw(
                 token, recipient, amount
